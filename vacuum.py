@@ -1,8 +1,8 @@
-from urllib import request
-import tarfile
 import argparse
 import json
+import tarfile
 from pathlib import Path
+from urllib import request
 
 JOPLIN_PORT_RANGE = (41184, 41194)
 JOPLIN_PING_RESPONSE = "JoplinClipperServer"
@@ -19,7 +19,7 @@ def get_joplin_port():
                 if f.status == 200 and f.read().decode("utf-8") == JOPLIN_PING_RESPONSE:
                     print("port find!")
                     return port
-        except Exception as e:
+        except Exception:
             print("not the port, skipping")
 
     print("port not found")
@@ -217,7 +217,7 @@ file under the same directory as the script. Subsequent requests will reuse the 
     parser.add_argument("jex_path", type=str, help="Path to the JEX file")
     parser.add_argument("--port", type=int, default=None, help="the port used to connect to Joplin, leave blank for auto query")
     parser.add_argument("--token", type=str, default=None, help="override API token")
-    parser.add_argument("--limit", type=int, default=50, help="pagenation limit for querying attachments from Joplin")
+    parser.add_argument("--limit", type=int, default=50, help="pagination limit for querying attachments from Joplin")
     parser.add_argument("--confirm", action='store_true', help="Confirm deletion")
     parser.add_argument("--test-del-1",action='store_true', help="(For testing purpose) Removing one not referred attachment. Need to be used with confirm.")
 
